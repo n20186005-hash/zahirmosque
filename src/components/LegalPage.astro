@@ -24,7 +24,7 @@ const alternates = locales.map((item) => ({ lang: guide[item].htmlLang, href: le
     <p class="legal-intro">{page.intro}</p>
     <aside class="independence-statement"><p>{common.declaration}</p><p>{common.imageRights}</p><p class="legal-review">{extra.review}</p><p><a href="mailto:takerusota9@protommail.com">{extra.contact}: takerusota9@protommail.com</a></p></aside>
     <div class="legal-sections">{page.sections.map((section) => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}</div>
-    {pageKey === "cookies" && <section class="cookie-control" data-cookie-control data-unset={common.cookies.unset} data-granted={common.cookies.granted} data-denied={common.cookies.denied}><p class="cookie-status" aria-live="polite"></p><div><button type="button" class="button button--dark" data-consent="granted">{common.cookies.allow}</button><button type="button" class="cookie-deny" data-consent="denied">{common.cookies.deny}</button></div></section>}
+    {pageKey === "cookies" && <section class="cookie-control" data-cookie-control data-unset={common.cookies.unset} data-granted={common.cookies.granted} data-denied={common.cookies.denied} data-save-error={common.cookieSaveError} data-denial-save-error={common.cookieDenialSaveError}><p class="cookie-status" aria-live="polite"></p><div><button type="button" class="button button--dark" data-consent="granted">{common.cookies.allow}</button><button type="button" class="cookie-deny" data-consent="denied">{common.cookies.deny}</button></div></section>}
     <a class="plain-link legal-back" href={pathForLocale(locale)}>← {common.back}</a>
   </main>
   <footer class="legal-footer"><div class="footer-logo"><img src="/favicon.svg" width="42" height="42" alt="" /><p><b>MASJID ZAHIR</b><span>ALOR SETAR · KEDAH</span></p></div><div class="legal-links">{(["privacy", "terms", "cookies"] as LegalPageKey[]).map((key) => <a class:list={{ active: key === pageKey }} href={legalPath(locale, key)}>{common.links[key]}</a>)}<a href={locale === "ms" ? "/credits/" : `/${locale}/credits/`}>{extra.creditsLink}</a><a href="mailto:takerusota9@protommail.com">{extra.contact}</a></div></footer>
@@ -33,13 +33,44 @@ const alternates = locales.map((item) => ({ lang: guide[item].htmlLang, href: le
     if (control) {
       const status = control.querySelector('.cookie-status');
       const message = (value) => value === 'granted' ? control.dataset.granted : value === 'denied' ? control.dataset.denied : control.dataset.unset;
-      let current = null;
-      try { current = localStorage.getItem('mz-analytics-consent'); } catch {}
-      status.textContent = message(current);
+      const cookieAttributes = 'Path=/; SameSite=Lax; Secure';
+      const saveAnalyticsConsent = (choice) => {
+        if (choice === 'denied') {
+          try {
+            localStorage.setItem(consentKey, choice);
+            return true;
+          } catch {
+            try {
+              document.cookie = `${analyticsDenialCookie}; ${cookieAttributes}; Max-Age=31536000`;
+              if (!hasAnalyticsDenial()) return false;
+              try {
+                const revocations = new BroadcastChannel(consentKey);
+                try { revocations.postMessage('denied'); } finally { revocations.close(); }
+              } catch {}
+              return true;
+            } catch { return false; }
+          }
+        }
+
+        try {
+          const hadDenial = hasAnalyticsDenial();
+          localStorage.setItem(consentKey, choice);
+          if (!hadDenial) return true;
+          document.cookie = `${analyticsDenialCookie}; ${cookieAttributes}; Max-Age=0`;
+          return !hasAnalyticsDenial();
+        } catch { return false; }
+      };
+
+      status.textContent = message(readAnalyticsConsent());
       control.querySelectorAll('[data-consent]').forEach((button) => button.addEventListener('click', () => {
-        try { localStorage.setItem('mz-analytics-consent', button.dataset.consent); } catch {}
-        status.textContent = message(button.dataset.consent);
-        window.setTimeout(() => window.location.reload(), 200);
+        const choice = button.dataset.consent;
+        if (choice === 'denied') window['ga-disable-G-HXM22WWPKP'] = true;
+        if (!saveAnalyticsConsent(choice)) {
+          status.textContent = choice === 'denied' ? control.dataset.denialSaveError : control.dataset.saveError;
+          return;
+        }
+        status.textContent = message(choice);
+        window.location.reload();
       }));
     }
   </script>}

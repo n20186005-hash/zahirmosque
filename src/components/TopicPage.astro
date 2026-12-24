@@ -5,6 +5,7 @@
  * across locales; each topic entry must be complete for the locale it renders.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StayBookingCard from "./StayBookingCard.astro";
 import { guide, locales, pathForLocale, type Locale } from "../data/guide";
 import { legal, legalPath, type LegalPageKey } from "../data/legal";
 import { siteExtra } from "../data/site-extra";
@@ -88,6 +89,8 @@ const labels = sectionLabels[locale];
       <p class="topic-lede">{topic.intro}</p>
       <a class="plain-link" href={guidePath}>← {labels.back}</a>
     </section>
+
+    {slug === "where-to-stay-alor-setar" && <StayBookingCard locale={locale} />}
 
     <aside class="topic-snapshot" aria-label={labels.snapshot}>
       <p class="topic-snapshot-label">{labels.snapshot}</p>

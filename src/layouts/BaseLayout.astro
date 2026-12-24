@@ -49,9 +49,33 @@ const schemaJson = schema ? JSON.stringify(schema) : undefined;
     <title>{title}</title>
     {schemaJson && <script is:inline type="application/ld+json" set:html={schemaJson} />}
     <script is:inline>
-      let analyticsConsent = null;
-      try { analyticsConsent = localStorage.getItem('mz-analytics-consent'); } catch {}
-      if (analyticsConsent === 'granted') {
+      const consentKey = 'mz-analytics-consent';
+      const analyticsDenialCookie = 'mz-analytics-denied=1';
+      const hasAnalyticsDenial = () => document.cookie.split(';').some((cookie) => cookie.trim() === analyticsDenialCookie);
+      const readAnalyticsConsent = () => {
+        try { return hasAnalyticsDenial() ? 'denied' : localStorage.getItem(consentKey); } catch { return null; }
+      };
+      const analyticsGranted = () => readAnalyticsConsent() === 'granted';
+      if (analyticsGranted()) {
+        const stopAnalyticsIfRevoked = () => {
+          if (!analyticsGranted()) window['ga-disable-G-HXM22WWPKP'] = true;
+        };
+        window.addEventListener('storage', (event) => {
+          if (event.key === consentKey || event.key === null) stopAnalyticsIfRevoked();
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) stopAnalyticsIfRevoked();
+        });
+        window.addEventListener('focus', stopAnalyticsIfRevoked);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') stopAnalyticsIfRevoked();
+        });
+        try {
+          const revocations = new BroadcastChannel(consentKey);
+          revocations.addEventListener('message', (event) => {
+            if (event.data === 'denied') window['ga-disable-G-HXM22WWPKP'] = true;
+          });
+        } catch {}
         const analytics = document.createElement('script');
         analytics.async = true;
         analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP';

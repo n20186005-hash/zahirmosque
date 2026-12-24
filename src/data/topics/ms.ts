@@ -639,7 +639,7 @@ export const msTopics: Record<string, TopicContent> = {
     title: "Di Mana Menginap di Alor Setar",
     metaTitle: "Di Mana Menginap di Alor Setar | Berhampiran Masjid Zahir",
     metaDescription: "Menginap di Alor Setar berhampiran Masjid Zahir — hotel pusat bandar dan kawasan Aman Central, boleh dilalui berjalan kaki ke masjid dan kawasan warisan.",
-    intro: "Pusat bandar Alor Setar meletakkan anda dalam jarak jalan kaki Masjid Zahir dan kawasan warisan. Panduan ini meliputi jenis penginapan yang dicari dan bukannya menamakan hotel tertentu yang berubah kadar.",
+    intro: "Pusat bandar Alor Setar meletakkan anda dalam jarak jalan kaki Masjid Zahir dan kawasan warisan. Bandingkan lokasi, tempat letak kereta dan sarapan sebelum menempah.",
     snapshot: [
       { label: "PANGKALAN", value: "Pusat bandar" },
       { label: "BERJALAN", value: "Ke masjid & warisan" },

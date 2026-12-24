@@ -1,0 +1,88 @@
+---
+import type { Locale } from "../data/guide";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const bookingUrl = "https://www.trip.com/hotels/alor-setar-hotel-detail-699293/starcity-hotel/?Allianceid=7974128&SID=300882170&trip_sub1=zahirmosque&trip_sub3=D22536229";
+const address = "88, Jalan Pintu Sepuluh, 05100 Alor Setar";
+const copy = {
+  ms: {
+    walk: "Kira-kira 5 minit berjalan kaki ke Aman Central.",
+    action: "Semak bilik di Trip.com",
+    disclosure: "Pautan afiliasi. Laman ini mungkin menerima komisen jika anda membuat tempahan hotel melalui pautan ini.",
+  },
+  "zh-CN": {
+    walk: "步行约 5 分钟可到 Aman Central 商场。",
+    action: "在 Trip.com 查看房价和空房",
+    disclosure: "这是推广链接。若你通过此链接预订酒店，本站可能获得佣金。",
+  },
+  en: {
+    walk: "About a 5-minute walk to Aman Central.",
+    action: "Check rooms on Trip.com",
+    disclosure: "Affiliate link. We may earn a commission if you book the hotel through this link.",
+  },
+}[locale];
+---
+
+<div class="stay-booking-wrap">
+  <section class="stay-booking" aria-labelledby="stay-booking-title">
+    <h2 id="stay-booking-title">StarCity Hotel</h2>
+    <p>{address}. {copy.walk}</p>
+    <p id="stay-booking-disclosure">{copy.disclosure}</p>
+    <a href={bookingUrl} rel="sponsored" aria-describedby="stay-booking-disclosure">{copy.action}</a>
+  </section>
+</div>
+
+<style>
+  .stay-booking-wrap {
+    max-width: 980px;
+    margin: 0 auto 2.5rem;
+    padding-inline: clamp(1.4rem, 5vw, 6.3rem);
+  }
+  .stay-booking {
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    background: var(--chalk);
+    color: var(--ink);
+  }
+  .stay-booking h2 {
+    margin: 0;
+    font: 500 1.8rem/1.15 var(--serif);
+  }
+  .stay-booking p {
+    margin: .55rem 0;
+  }
+  .stay-booking a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    min-width: 280px;
+    max-width: 100%;
+    margin-top: .55rem;
+    padding: .65rem 1rem;
+    background: var(--ink);
+    color: var(--chalk);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .stay-booking a:hover {
+    background: var(--ink-soft);
+  }
+  .stay-booking a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    .stay-booking a {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

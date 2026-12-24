@@ -639,7 +639,7 @@ export const zhTopics: Record<string, TopicContent> = {
     title: "亚罗士打住宿",
     metaTitle: "亚罗士打住宿 | 查希尔清真寺附近",
     metaDescription: "在亚罗士打查希尔清真寺附近住宿——市中心酒店与 Aman Central 一带，步行可达清真寺与遗产区。",
-    intro: "亚罗士打市中心让你距查希尔清真寺与遗产区步行可达。本指南讲的是该找哪类住宿，而非点名那些价格变动的具体酒店。",
+    intro: "亚罗士打市中心让你距查希尔清真寺与遗产区步行可达。预订前，可比较位置、停车条件和早餐。",
     snapshot: [
       { label: "据点", value: "市中心" },
       { label: "可步行", value: "至清真寺与遗产区" },

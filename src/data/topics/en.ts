@@ -639,7 +639,7 @@ export const enTopics: Record<string, TopicContent> = {
     title: "Where to Stay in Alor Setar",
     metaTitle: "Where to Stay in Alor Setar | Near Masjid Zahir",
     metaDescription: "Staying in Alor Setar near Masjid Zahir — city-centre hotels and the Aman Central area, walkable to the mosque and heritage precinct.",
-    intro: "Alor Setar's city centre puts you within walking distance of Masjid Zahir and the heritage precinct. This guide covers the kinds of accommodation to look for rather than naming specific hotels whose rates change.",
+    intro: "Alor Setar's city centre puts you within walking distance of Masjid Zahir and the heritage precinct. Compare location, parking and breakfast before booking.",
     snapshot: [
       { label: "BASE", value: "City centre" },
       { label: "WALKABLE", value: "To mosque & precinct" },
